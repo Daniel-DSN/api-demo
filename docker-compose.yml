@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the SQLite database across restarts
+      - price_data:/code/data
+    # To switch to PostgreSQL, add a db service below and set:
+    # environment:
+    #   - DATABASE_URL=postgresql+psycopg2://user:password@db:5432/prices
+    # (and add psycopg2-binary to requirements.txt)
+
+volumes:
+  price_data:
